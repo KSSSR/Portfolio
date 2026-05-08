@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owen Ramirez | Portfolio Profesional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLES: BLANCO Y AZUL MARINO PROFUNDO (INTACTAS) --- */
+        :root {
+            --bg-main: #ffffff;        
+            --bg-alt: #f4f7fb;         
+            --bg-card: #ffffff;        
+            --primary-dark: #061121;   
+            --accent-color: #2563EB;   
+            --accent-light: #60A5FA;
+            --text-dark: #334155;      
+            --text-dim: #64748b;
+            --transition-bounce: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --transition-smooth: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-soft: 0 10px 40px rgba(6, 17, 33, 0.08);
+            --shadow-hover: 0 25px 50px rgba(37, 99, 235, 0.15);
+        }
+
+        /* --- SCROLL SUAVE GLOBAL --- */
+        html {
+            scroll-behavior: smooth;
+            /* Evita que el menú fijo tape los títulos al hacer click en los enlaces */
+            scroll-padding-top: 100px; 
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- EFECTO DE CLICK GLOBAL --- */
+        button:active, .btn:active, .custom-card:active, .nav-links a:active, .hero-btn:active {
+            transform: scale(0.96) !important;
+        }
+
+        /* --- NAVEGACIÓN OSCURA --- */
+        nav {
+            background: rgba(6, 17, 33, 0.98); 
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 90%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; color: #ffffff; letter-spacing: -1px; }
+        .logo span { color: var(--accent-light); }
+        
+        .nav-links { list-style: none; display: flex; gap: 15px; margin: 0; padding: 0; flex-wrap: wrap; }
+        .nav-links a { 
+            color: #e2e8f0; text-decoration: none; font-size: 0.65rem; 
+            text-transform: uppercase; font-weight: 700; opacity: 0.8; 
+            transition: var(--transition-smooth); letter-spacing: 1px;
+        }
+        .nav-links a:hover { opacity: 1; color: var(--accent-light); transform: translateY(-2px); display: inline-block; }
+
+        .lang-btn { 
+            background: var(--accent-color); border: none; color: #ffffff; 
+            padding: 8px 18px; border-radius: 6px; cursor: pointer; font-weight: 800; 
+            font-size: 0.7rem; transition: var(--transition-bounce);
+        }
+        .lang-btn:hover { background: #ffffff; color: var(--primary-dark); box-shadow: 0 0 15px rgba(255,255,255,0.5); }
+
+        /* --- ANIMACIONES DE REVELADO --- */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(40px) scale(0.98); 
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); 
+        }
+        .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
+        .delay-1 { transition-delay: 0.15s; }
+        .delay-2 { transition-delay: 0.3s; }
+
+        /* --- HERO --- */
+        header {
+            height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(rgba(6, 17, 33, 0.4), rgba(6, 17, 33, 0.85)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2000&auto=format&fit=crop') center/cover fixed;
+            color: white; padding: 0 20px;
+        }
+        .hero-title { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 800; margin: 0; letter-spacing: -2px; line-height: 1.1; }
+        .hero-title span { color: var(--accent-light); text-shadow: 0 0 20px rgba(96, 165, 250, 0.4); }
+        .hero-subtitle { font-size: 1.1rem; max-width: 850px; margin: 30px auto 40px; opacity: 0.95; line-height: 1.9; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+
+        .hero-btns { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .hero-btn { 
+            padding: 16px 40px; border-radius: 8px; text-decoration: none; 
+            font-weight: 800; font-size: 0.85rem; text-transform: uppercase; 
+            letter-spacing: 1px; transition: var(--transition-bounce); 
+        }
+        .btn-filled { background: var(--accent-color); color: white; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3); }
+        .btn-filled:hover { background: #1d4ed8; transform: translateY(-5px); box-shadow: 0 15px 30px rgba(37, 99, 235, 0.5); }
+        .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.8); backdrop-filter: blur(5px); }
+        .btn-outline:hover { background: white; color: var(--primary-dark); transform: translateY(-5px); border-color: white; }
+
+        /* --- SECCIONES Y PATRÓN DE PUNTOS --- */
+        section { padding: 10rem 10%; border-bottom: 1px solid #e2e8f0; position: relative; z-index: 1; }
+        
+        .bg-dots {
+            background-color: var(--bg-alt);
+            background-image: radial-gradient(rgba(37, 99, 235, 0.08) 2px, transparent 2px);
+            background-size: 35px 35px;
+        }
+
+        .section-header { margin-bottom: 5rem; width: 100%; position: relative; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+
+        /* Marca de agua detrás del título */
+        .section-title { font-size: 3rem; font-weight: 800; color: var(--primary-dark); margin: 0; position: relative; display: inline-block; z-index: 2; letter-spacing: -1px; }
+        .section-title::before {
+            content: attr(data-watermark);
+            position: absolute; font-size: 7rem; color: rgba(6, 17, 33, 0.03);
+            top: -60px; white-space: nowrap; z-index: -1; pointer-events: none; text-transform: uppercase; font-weight: 800;
+        }
+        .text-left .section-title::before { left: -20px; }
+        .text-center .section-title::before { left: 50%; transform: translateX(-50%); }
+
+        .section-title::after { 
+            content: ""; position: absolute; width: 70px; height: 6px; 
+            background: var(--accent-color); bottom: -15px; border-radius: 20px;
+        }
+        .text-center .section-title::after { left: 50%; transform: translateX(-50%); }
+        .text-left .section-title::after { left: 0; }
+
+        /* --- SPLIT LAYOUTS --- */
+        .split-container { display: flex; align-items: center; gap: 5rem; position: relative; z-index: 2; }
+        .split-container.reverse { flex-direction: row-reverse; }
+        
+        .image-wrapper { flex: 1; position: relative; }
+        .image-wrapper::after {
+            content: ''; position: absolute; top: 10%; left: 10%; right: -10%; bottom: -10%;
+            background: var(--accent-color); opacity: 0.1; filter: blur(40px); z-index: -1; border-radius: 50%;
+        }
+        .split-image { 
+            width: 100%; height: 500px; border-radius: 16px; 
+            background-size: cover; background-position: center; 
+            box-shadow: var(--shadow-soft); transition: var(--transition-smooth);
+            border: 1px solid rgba(0,0,0,0.05); position: relative; z-index: 2;
+        }
+        .split-image::before {
+            content: ''; position: absolute; top: 20px; left: -20px; right: 20px; bottom: -20px;
+            border: 2px dashed rgba(29, 78, 216, 0.2); border-radius: 16px; z-index: -1; transition: 0.5s;
+        }
+        .split-image:hover { transform: translateY(-10px) scale(1.02); box-shadow: var(--shadow-hover); border-color: rgba(37, 99, 235, 0.3); }
+        .split-image:hover::before { top: 30px; left: -30px; right: 30px; bottom: -30px; border-color: var(--accent-color); }
+        
+        .split-text { flex: 1.2; }
+        .split-text h3 { color: var(--primary-dark); font-size: 1.8rem; margin-bottom: 1rem; }
+        .split-text p { margin-bottom: 1.5rem; }
+        .split-text ul { padding-left: 20px; margin-top: 1.5rem; color: var(--text-dim); }
+        .split-text li { margin-bottom: 10px; }
+
+        /* --- MINI GALERÍAS --- */
+        .mini-gallery { display: flex; gap: 15px; margin-top: 2rem; flex-wrap: wrap; }
+        .mini-gallery img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid white; box-shadow: var(--shadow-soft); transition: 0.3s; cursor: pointer; }
+        .mini-gallery img:hover { transform: scale(1.1) translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--accent-color); }
+
+        /* --- TARJETAS DECORADAS --- */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; position: relative; z-index: 2; }
+        .custom-card { 
+            background: var(--bg-card); border-radius: 16px; overflow: hidden; 
+            transition: var(--transition-bounce); color: var(--text-dark);
+            cursor: pointer; box-shadow: var(--shadow-soft); border: 1px solid rgba(0,0,0,0.03);
+            position: relative;
+        }
+        .custom-card::before {
+            content: ''; position: absolute; top: -30px; right: -30px; width: 80px; height: 80px;
+            background: linear-gradient(135deg, transparent, rgba(37, 99, 235, 0.1)); border-radius: 50%; transition: var(--transition-smooth);
+        }
+        .custom-card:hover { transform: translateY(-15px); box-shadow: var(--shadow-hover); border-top: 4px solid var(--accent-color); }
+        .custom-card:hover::before { transform: scale(4); opacity: 1; }
+        
+        .card-img { height: 220px; background-size: cover; background-position: center; transition: transform 0.5s ease; border-bottom: 1px solid #f1f5f9; }
+        .custom-card:hover .card-img { transform: scale(1.05); }
+        .card-body { padding: 2.5rem; position: relative; z-index: 2; }
+        .card-body h4 { color: var(--primary-dark); font-size: 1.4rem; margin: 0 0 10px 0; font-weight: 700; }
+        .card-body ul { padding-left: 20px; margin-top: 15px; font-size: 0.95rem; }
+        .card-body li { margin-bottom: 8px; }
+
+        /* --- LÍNEA DE TIEMPO --- */
+        .timeline-item { border-left: 3px solid var(--accent-light); padding-left: 30px; margin-bottom: 3rem; position: relative; }
+        .timeline-item::before { 
+            content: ""; position: absolute; width: 14px; height: 14px; 
+            background: white; border: 4px solid var(--accent-color); 
+            left: -12px; top: 5px; border-radius: 50%; transition: 0.3s;
+        }
+        .timeline-item:hover::before { background: var(--accent-color); transform: scale(1.3); box-shadow: 0 0 15px rgba(37, 99, 235, 0.4); }
+        .cv-date { color: var(--accent-color); font-weight: 800; font-size: 0.9rem; text-transform: uppercase; background: rgba(37, 99, 235, 0.1); padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 10px;}
+        .cv-title { color: var(--primary-dark); font-size: 1.3rem; font-weight: 800; margin: 5px 0; }
+        .cv-desc { font-size: 0.95rem; margin-top: 10px; }
+
+        /* --- SKILLS & TECH --- */
+        .skill-bar { margin-bottom: 2rem; }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--primary-dark); font-weight: 700; font-size: 0.85rem; }
+        .bar-bg { background: #e2e8f0; height: 10px; border-radius: 10px; overflow: hidden; }
+        .bar-fill { background: linear-gradient(90deg, #60A5FA, var(--accent-color)); height: 100%; width: 0; transition: width 2s cubic-bezier(0.1, 1, 0.1, 1); border-radius: 10px; }
+
+        .tech-pill {
+            display: inline-block; padding: 10px 22px; background: white; border: 1px solid #cbd5e1;
+            margin: 5px; font-size: 0.85rem; font-weight: 600; border-radius: 8px;
+            transition: 0.3s; color: var(--primary-dark); box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .tech-pill:hover { border-color: var(--accent-color); background: var(--accent-color); color: white; transform: translateY(-3px); box-shadow: 0 10px 15px rgba(37, 99, 235, 0.2); }
+
+        /* --- CONTACTO OSCURO PREMIUM --- */
+        #contact { 
+            background: linear-gradient(rgba(6, 17, 33, 0.85), rgba(6, 17, 33, 0.95)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2000&auto=format&fit=crop') center/cover fixed; 
+            color: white; text-align: center; position: relative; overflow: hidden; padding: 12rem 10%; 
+        }
+        #contact::before { content: ''; position: absolute; width: 500px; height: 500px; background: rgba(37, 99, 235, 0.05); border-radius: 50%; top: -150px; left: -150px; filter: blur(50px); }
+        #contact .section-title { color: white; }
+        #contact .section-title::before { color: rgba(255,255,255,0.03); }
+        form { max-width: 650px; margin: 0 auto; display: grid; gap: 1.5rem; position: relative; z-index: 2; }
+        input, textarea { 
+            padding: 22px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+            background: rgba(255,255,255,0.03); color: white; font-family: 'Poppins'; transition: 0.3s;
+        }
+        input:focus, textarea:focus { border-color: var(--accent-light); outline: none; background: rgba(0,0,0,0.3); box-shadow: 0 0 20px rgba(96, 165, 250, 0.1); }
+        .btn-submit { background: var(--accent-color); color: white; border: none; padding: 22px; font-weight: 800; font-size: 1rem; border-radius: 8px; text-transform: uppercase; cursor: pointer; transition: var(--transition-bounce); letter-spacing: 2px; }
+        .btn-submit:hover { background: var(--accent-light); transform: translateY(-4px); box-shadow: 0 15px 25px rgba(96, 165, 250, 0.3); letter-spacing: 4px; }
+
+        @media (max-width: 1024px) { .split-container, .split-container.reverse { flex-direction: column; text-align: center; } .nav-links { display: none; } .text-left .section-title::after { left: 50%; transform: translateX(-50%); } .split-text ul { padding-left: 0; list-style: none; } .image-wrapper { width: 100%; } .split-image { height: 350px; } }
+        [lang="en"] { display: none; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">OWEN<span>.</span>DEV</div>
+        <ul class="nav-links">
+            <li><a href="#about" class="tr" data-en="About" data-es="Sobre mí">Sobre mí</a></li>
+            <li><a href="#featured" class="tr" data-en="Featured" data-es="Estudio">Estudio</a></li>
+            <li><a href="#work" class="tr" data-en="Projects" data-es="Proyectos">Proyectos</a></li>
+            <li><a href="#services" class="tr" data-en="Services" data-es="Servicios">Servicios</a></li>
+            <li><a href="#process" class="tr" data-en="Process" data-es="Proceso">Proceso</a></li>
+            <li><a href="#skills" class="tr" data-en="Skills" data-es="Habilidades">Habilidades</a></li>
+            <li><a href="#timeline" class="tr" data-en="Timeline" data-es="Trayectoria">Trayectoria</a></li>
+            <li><a href="#testimonials" class="tr" data-en="Clients" data-es="Testimonios">Testimonios</a></li>
+            <li><a href="#faq" class="tr" data-en="FAQ" data-es="FAQ">FAQ</a></li>
+            <li><a href="#contact" class="tr" data-en="Contact" data-es="Contacto">Contacto</a></li>
+        </ul>
+        <button class="lang-btn" onclick="toggleLanguage()">ES/EN</button>
+    </nav>
+
+    <header>
+        <div class="hero-content reveal">
+            <h1 class="hero-title"><span class="tr" data-en="Technical Precision" data-es="Precisión Técnica">Precisión Técnica</span>.<br><span class="tr" data-en="Creative Vision" data-es="Visión Creativa">Visión Creativa</span>. <br>Sin fronteras.</h1>
+            <p class="hero-subtitle tr" data-en="Multidisciplinary digital specialist. I transform complex ideas into flawless commercial projects by integrating structured design, photorealistic 3D art, comprehensive editing, and multilingual fluency. Complete, precise, and adaptable visual solutions to drive your brand's goals globally." data-es="Especialista digital multidisciplinar. Transformo ideas complejas en proyectos comerciales impecables integrando diseño estructurado, arte 3D fotorrealista, edición integral y fluidez multilingüe. Soluciones visuales completas, precisas y adaptables para impulsar los objetivos de tu marca a nivel global.">Especialista digital multidisciplinar. Transformo ideas complejas en proyectos comerciales impecables integrando diseño estructurado, arte 3D fotorrealista, edición integral y fluidez multilingüe. Soluciones visuales completas, precisas y adaptables para impulsar los objetivos de tu marca a nivel global.</p>
+            
+            <div class="hero-btns reveal delay-1">
+                <a href="#about" class="hero-btn btn-filled tr" data-en="About Me" data-es="Sobre mí">Sobre mí</a>
+                <a href="#contact" class="hero-btn btn-outline tr" data-en="Contact Me" data-es="Contáctame">Contáctame</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" style="background: var(--bg-main);">
+        <div class="split-container">
+            <div class="image-wrapper reveal">
+                <div class="split-image" style="background-image: url('https://i.ibb.co/NGc4MwL/fasd-1.jpg');"></div>
+            </div>
+            <div class="split-text reveal delay-1 text-left">
+                <h2 class="section-title tr" data-watermark="01." data-en="About Me" data-es="Sobre mí">Sobre mí</h2>
+                <p class="tr" style="margin-top: 2rem;" data-en="I am Owen Ramirez, a multidisciplinary digital creator focused on developing visual solutions with a high technical and aesthetic standard. Currently 17 years old and beginning my studies at the University of Antioquia, while building a practical profile oriented towards real results." data-es="Soy Owen Ramirez, creador digital multidisciplinar enfocado en desarrollar soluciones visuales con un alto estándar técnico y estético. Actualmente tengo 17 años y estoy iniciando mi formación en la Universidad de Antioquia, mientras construyo un perfil práctico orientado a resultados reales.">Soy Owen Ramirez, creador digital multidisciplinar enfocado en desarrollar soluciones visuales con un alto estándar técnico y estético. Actualmente tengo 17 años y estoy iniciando mi formación en la Universidad de Antioquia, mientras construyo un perfil práctico orientado a resultados reales.</p>
+                <p class="tr" data-en="My approach is based on integrating design and functionality within a single workflow. Not only do I develop web interfaces with clear criteria for usability, color, and visual hierarchy, but I also produce assets from scratch, ensuring consistency at every stage of the process." data-es="Mi enfoque se basa en integrar diseño y funcionalidad dentro de un mismo flujo de trabajo. No solo desarrollo interfaces web con criterios claros de usabilidad, color y jerarquía visual, sino que también produzco los activos desde cero, asegurando coherencia en cada etapa del proceso.">Mi enfoque se basa en integrar diseño y funcionalidad dentro de un mismo flujo de trabajo. No solo desarrollo interfaces web con criterios claros de usabilidad, color y jerarquía visual, sino que también produzco los activos desde cero, asegurando coherencia en cada etapa del proceso.</p>
+                <p class="tr" data-en="I work with digital painting, advanced lighting, visual composition, basic animation, and environment development, allowing me to tackle projects comprehensively without depending on multiple external profiles. This translates to greater control over the final quality and more efficient execution." data-es="Trabajo con pintura digital, iluminación avanzada, composición visual, animación básica y desarrollo de entornos, lo que me permite abordar proyectos de forma integral sin depender de múltiples perfiles externos. Esto se traduce en mayor control sobre la calidad final y una ejecución más eficiente.">Trabajo con pintura digital, iluminación avanzada, composición visual, animación básica y desarrollo de entornos, lo que me permite abordar proyectos de forma integral sin depender de múltiples perfiles externos. Esto se traduce en mayor control sobre la calidad final y una ejecución más eficiente.</p>
+                <p class="tr" data-en="I adapt quickly to new tools and workflows, maintain functional English for technical and collaborative contexts, and always prioritize that each delivery not only meets but holds clear value within a professional or commercial context." data-es="Me adapto con rapidez a nuevas herramientas y entornos de trabajo, mantengo un nivel de inglés funcional para contextos técnicos y colaborativos, y priorizo siempre que cada entrega no solo cumpla, sino que tenga un valor claro dentro de un contexto profesional o comercial.">Me adapto con rapidez a nuevas herramientas y entornos de trabajo, mantengo un nivel de inglés funcional para contextos técnicos y colaborativos, y priorizo siempre que cada entrega no solo cumpla, sino que tenga un valor claro dentro de un contexto profesional o comercial.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured" class="bg-dots">
+        <div class="split-container reverse">
+            <div class="image-wrapper reveal">
+                <div class="split-image" style="background-image: url('https://i.ibb.co/VczGLphv/imagen-2026-04-17-161843112.png');"></div>
+            </div>
+            <div class="split-text reveal delay-1 text-left">
+                <h2 class="section-title tr" data-watermark="CASE" data-en="Featured Study" data-es="Estudio Destacado">Estudio Destacado</h2>
+                <h3 class="tr" style="margin-top: 2rem;" data-en="Order Management Software Development for Fast Food Chain" data-es="Desarrollo de Software de Gestión de Pedidos para Cadena de Comidas Rápidas">Desarrollo de Software de Gestión de Pedidos para Cadena de Comidas Rápidas</h3>
+                <p><strong><span class="tr" data-en="Client:" data-es="Cliente:">Cliente:</span></strong> Indigo Burger</p>
+                <p><strong><span class="tr" data-en="My Role:" data-es="Mi Rol:">Mi Rol:</span></strong> Desarrollador Full-Cycle & Diseñador de UI/UX (3D Assets)</p>
+                <h4 style="color:var(--accent-color); margin-top: 20px;" class="tr" data-en="The Challenge:" data-es="El Desafío:">El Desafío:</h4>
+                <p class="tr" data-en="A growing fast-food chain, Indigo Burger, needed to centralize and optimize the reception and management of orders from multiple channels. Their existing system was manual and fragmented, causing errors and delays. The challenge was to create a custom software solution that was efficient, scalable, and visually professional, aligned with their brand identity and optimized for high-speed industrial kitchen operations." data-es="Una cadena de comida rápida en crecimiento, Indigo Burger, necesitaba centralizar y optimizar la recepción y gestión de pedidos de múltiples canales. Su sistema existente era manual y fragmentado, lo que provocaba errores y retrasos. El reto consistía en crear una solución de software personalizada que fuera eficiente, escalable y visualmente profesional, alineada con su identidad de marca y optimizada para la operación a alta velocidad de una cocina industrial.">Una cadena de comida rápida en crecimiento, Indigo Burger, necesitaba centralizar y optimizar la recepción y gestión de pedidos de múltiples canales. Su sistema existente era manual y fragmentado, lo que provocaba errores y retrasos. El reto consistía en crear una solución de software personalizada que fuera eficiente, escalable y visualmente profesional, alineada con su identidad de marca y optimizada para la operación a alta velocidad de una cocina industrial.</p>
+                
+                <h4 style="color:var(--accent-color); margin-top: 20px;" class="tr" data-en="My Solution:" data-es="Mi Solución:">Mi Solución:</h4>
+                <p class="tr" data-en="I developed a comprehensive web platform, designed from scratch, to unify the order workflow, from customer entry to delivery confirmation." data-es="Desarrollé una plataforma web integral, diseñada desde cero, para unificar el flujo de trabajo de pedidos, desde la entrada del cliente hasta la confirmación de entrega.">Desarrollé una plataforma web integral, diseñada desde cero, para unificar el flujo de trabajo de pedidos, desde la entrada del cliente hasta la confirmación de entrega.</p>
+                
+                <div style="margin-top: 1.5rem;">
+                    <span class="tech-pill tr" data-en="Frontend & UI/UX" data-es="Ingeniería de Frontend y Arquitectura de UI/UX">Ingeniería de Frontend y Arquitectura de UI/UX</span>
+                    <span class="tech-pill tr" data-en="Digital Assets & 3D Render" data-es="Creación de Activos Digitales y Renderizado 3D">Creación de Activos Digitales y Renderizado 3D</span>
+                    <span class="tech-pill tr" data-en="Backend & Order Management" data-es="Integración de Backend y Gestión de Pedidos">Integración de Backend y Gestión de Pedidos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" style="background: var(--bg-main);">
+        <div class="section-header text-center reveal">
+            <h2 class="section-title tr" data-watermark="WORK" data-en="Previous Projects" data-es="Proyectos anteriores">Proyectos anteriores</h2>
+        </div>
+        <div class="card-grid">
+            <div class="custom-card reveal">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800');"></div>
+                <div class="card-body">
+                    <h4 class="tr" data-en="1. Digital Assets Production (2D/3D)" data-es="1. Producción de Activos Digitales (2D/3D)">1. Producción de Activos Digitales (2D/3D)</h4>
+                    <p class="tr" data-en="Modeling, texturing, and photorealistic lighting rendering for commercial projects and custom digital illustration." data-es="Modelado, texturizado y renderizado de iluminación fotorrealista para proyectos comerciales e ilustración digital a medida.">Modelado, texturizado y renderizado de iluminación fotorrealista para proyectos comerciales e ilustración digital a medida.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-1">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1581291518857-48440b46fdce?q=80&w=800');"></div>
+                <div class="card-body">
+                    <h4 class="tr" data-en="2. UI/UX Architecture & Interfaces" data-es="2. Arquitectura UI/UX y Sistemas de Interfaz">2. Arquitectura UI/UX y Sistemas de Interfaz</h4>
+                    <p class="tr" data-en="Structuring interactive UIs, applying high-contrast visual hierarchy for web apps and gaming environments." data-es="Estructuración de interfaces de usuario interactivas, aplicando jerarquía visual de alto contraste para aplicaciones web y entornos de videojuegos.">Estructuración de interfaces de usuario interactivas, aplicando jerarquía visual de alto contraste para aplicaciones web y entornos de videojuegos.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-2">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800');"></div>
+                <div class="card-body">
+                    <h4 class="tr" data-en="3. Strategic & Commercial Dev" data-es="3. Dirección Estratégica y Desarrollo Comercial">3. Dirección Estratégica y Desarrollo Comercial</h4>
+                    <p class="tr" data-en="Conceptualization of business models, branding, and visual identity execution for physical ventures in the university ecosystem." data-es="Conceptualización de modelos de negocio, branding y ejecución de identidad visual para emprendimientos físicos en el ecosistema universitario.">Conceptualización de modelos de negocio, branding y ejecución de identidad visual para emprendimientos físicos en el ecosistema universitario.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800');"></div>
+                <div class="card-body">
+                    <h4 class="tr" data-en="4. Localization & Adaptation" data-es="4. Localización y Adaptación Multilingüe">4. Localización y Adaptación Multilingüe</h4>
+                    <p class="tr" data-en="Technical translation and cultural adaptation of documentation and digital resources to ensure consistency in global markets." data-es="Traducción técnica y adaptación cultural de documentación y recursos digitales para asegurar la coherencia en mercados globales.">Traducción técnica y adaptación cultural de documentación y recursos digitales para asegurar la coherencia en mercados globales.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-1">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800');"></div>
+                <div class="card-body">
+                    <h4 class="tr" data-en="5. AI Optimization & Training (RLHF)" data-es="5. Optimización y Entrenamiento de IA (RLHF)">5. Optimización y Entrenamiento de IA (RLHF)</h4>
+                    <p class="tr" data-en="Refinement of AI models through analytical feedback, data structuring, and logical quality control." data-es="Refinamiento de modelos de inteligencia artificial mediante retroalimentación analítica, estructuración de datos y control de calidad lógica.">Refinamiento de modelos de inteligencia artificial mediante retroalimentación analítica, estructuración de datos y control de calidad lógica.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-2">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800');"></div>
+                <div class="card-body">
+                    <h4 class="tr" data-en="6. Front-end Engineering" data-es="6. Ingeniería Front-end y Desarrollo Estructural">6. Ingeniería Front-end y Desarrollo Estructural</h4>
+                    <p class="tr" data-en="Building responsive web architectures using HTML5 layouts and integrating performance logic in C++." data-es="Construcción de arquitecturas web responsivas utilizando maquetación en HTML5 e integración de lógicas de rendimiento en C++.">Construcción de arquitecturas web responsivas utilizando maquetación en HTML5 e integración de lógicas de rendimiento en C++.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800');"></div>
+                <div class="card-body">
+                    <h4 class="tr" data-en="7. Audiovisual & Post-production" data-es="7. Producción Audiovisual y Postproducción">7. Producción Audiovisual y Postproducción</h4>
+                    <p class="tr" data-en="Dynamic video editing, color correction, and multimedia composition aimed at audience retention on digital platforms." data-es="Edición de video dinámica, corrección de color y composición multimedia orientada a la retención de audiencias en plataformas digitales.">Edición de video dinámica, corrección de color y composición multimedia orientada a la retención de audiencias en plataformas digitales.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-1">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=800');"></div>
+                <div class="card-body">
+                    <h4 class="tr" data-en="8. Corporate Identity Design" data-es="8. Diseño de Identidad Corporativa">8. Diseño de Identidad Corporativa</h4>
+                    <p class="tr" data-en="Creation of professional color schemes, typography, and brand manuals for commercial positioning and visual consistency." data-es="Creación de esquemas de color profesionales, tipografía y manuales de marca para posicionamiento comercial y consistencia visual.">Creación de esquemas de color profesionales, tipografía y manuales de marca para posicionamiento comercial y consistencia visual.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="bg-dots">
+        <div class="section-header text-left reveal">
+            <h2 class="section-title tr" data-watermark="PRO" data-en="Specialized Services" data-es="Servicios Especializados">Servicios Especializados</h2>
+        </div>
+        <div class="card-grid">
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <span style="font-size: 3rem; display:block; margin-bottom:1rem; color: var(--accent-color);">🎨</span>
+                    <h4 class="tr" data-en="Visual Design & Graphic Production" data-es="Diseño Visual & Producción Gráfica">Diseño Visual & Producción Gráfica</h4>
+                    <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-dim);">
+                        <li class="tr" data-en="Visual piece design for digital content" data-es="Diseño de piezas visuales para contenido digital (redes, banners, portadas)">Diseño de piezas visuales para contenido digital (redes, banners, portadas)</li>
+                        <li class="tr" data-en="Illustration applied to commercial projects" data-es="Ilustración aplicada a proyectos comerciales">Ilustración aplicada a proyectos comerciales</li>
+                        <li class="tr" data-en="Visual composition for impact and readability" data-es="Composición visual orientada a impacto y legibilidad">Composición visual orientada a impacto y legibilidad</li>
+                        <li class="tr" data-en="Color correction and aesthetic enhancement" data-es="Corrección de color y mejora estética de piezas existentes">Corrección de color y mejora estética de piezas existentes</li>
+                        <li class="tr" data-en="Creation of custom graphic assets" data-es="Creación de assets gráficos personalizados">Creación de assets gráficos personalizados</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-1">
+                <div class="card-body">
+                    <span style="font-size: 3rem; display:block; margin-bottom:1rem; color: var(--accent-color);">📐</span>
+                    <h4 class="tr" data-en="Diagramming & Visual Comms" data-es="Diagramación & Comunicación Visual">Diagramación & Comunicación Visual</h4>
+                    <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-dim);">
+                        <li class="tr" data-en="Professional presentation design" data-es="Diseño de presentaciones profesionales (educativas o corporativas)">Diseño de presentaciones profesionales (educativas o corporativas)</li>
+                        <li class="tr" data-en="Visual structuring of complex information" data-es="Estructuración visual de información compleja">Estructuración visual de información compleja</li>
+                        <li class="tr" data-en="Creation of clear functional infographics" data-es="Creación de infografías claras y funcionales">Creación de infografías claras y funcionales</li>
+                        <li class="tr" data-en="Technical diagrams and concept maps" data-es="Diagramas técnicos y mapas conceptuales">Diagramas técnicos y mapas conceptuales</li>
+                        <li class="tr" data-en="Visual organization to facilitate understanding" data-es="Organización visual de contenido para facilitar comprensión">Organización visual de contenido para facilitar comprensión</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-2">
+                <div class="card-body">
+                    <span style="font-size: 3rem; display:block; margin-bottom:1rem; color: var(--accent-color);">💻</span>
+                    <h4 class="tr" data-en="Web Development (Frontend)" data-es="Desarrollo Web (Frontend)">Desarrollo Web (Frontend)</h4>
+                    <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-dim);">
+                        <li class="tr" data-en="Web dev from scratch (HTML, CSS, JS)" data-es="Desarrollo de páginas web desde cero (HTML, CSS, JS)">Desarrollo de páginas web desde cero (HTML, CSS, JS)</li>
+                        <li class="tr" data-en="Design and implementation of modern UIs" data-es="Diseño e implementación de interfaces modernas">Diseño e implementación de interfaces modernas</li>
+                        <li class="tr" data-en="Optimization of visual structure and hierarchy" data-es="Optimización de estructura visual y jerarquía">Optimización de estructura visual y jerarquía</li>
+                        <li class="tr" data-en="Responsive design" data-es="Diseño responsive (adaptación a dispositivos)">Diseño responsive (adaptación a dispositivos)</li>
+                        <li class="tr" data-en="Integration of animations and transitions" data-es="Integración de animaciones y transiciones">Integración de animaciones y transiciones</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <span style="font-size: 3rem; display:block; margin-bottom:1rem; color: var(--accent-color);">🧩</span>
+                    <h4 class="tr" data-en="Basic UI / UX" data-es="UI / UX Básico">UI / UX Básico</h4>
+                    <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-dim);">
+                        <li class="tr" data-en="Wireframes to structure pages or apps" data-es="Wireframes para estructurar páginas o aplicaciones">Wireframes para estructurar páginas o aplicaciones</li>
+                        <li class="tr" data-en="User-centered content organization" data-es="Organización de contenido centrada en el usuario">Organización de contenido centrada en el usuario</li>
+                        <li class="tr" data-en="Visual experience enhancement in existing UIs" data-es="Mejora de experiencia visual en interfaces existentes">Mejora de experiencia visual en interfaces existentes</li>
+                        <li class="tr" data-en="Definition of simple navigation flows" data-es="Definición de flujos simples de navegación">Definición de flujos simples de navegación</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-1">
+                <div class="card-body">
+                    <span style="font-size: 3rem; display:block; margin-bottom:1rem; color: var(--accent-color);">🧬</span>
+                    <h4 class="tr" data-en="Visual Identity & Branding" data-es="Identidad Visual & Branding">Identidad Visual & Branding</h4>
+                    <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-dim);">
+                        <li class="tr" data-en="Logo design" data-es="Diseño de logotipos">Diseño de logotipos</li>
+                        <li class="tr" data-en="Basic visual identity development" data-es="Desarrollo de identidad visual básica">Desarrollo de identidad visual básica</li>
+                        <li class="tr" data-en="Selection of color palettes and typography" data-es="Selección de paletas de color y tipografías">Selección de paletas de color y tipografías</li>
+                        <li class="tr" data-en="Brand application in digital pieces" data-es="Aplicación de marca en piezas digitales">Aplicación de marca en piezas digitales</li>
+                        <li class="tr" data-en="Visual consistency across projects" data-es="Consistencia visual en proyectos">Consistencia visual en proyectos</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-2">
+                <div class="card-body">
+                    <span style="font-size: 3rem; display:block; margin-bottom:1rem; color: var(--accent-color);">🎬</span>
+                    <h4 class="tr" data-en="Editing & Multimedia Content" data-es="Edición & Contenido Multimedia">Edición & Contenido Multimedia</h4>
+                    <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-dim);">
+                        <li class="tr" data-en="Video editing for digital content" data-es="Edición de video para contenido digital">Edición de video para contenido digital</li>
+                        <li class="tr" data-en="Adjustment of rhythm, cuts and visual narrative" data-es="Ajuste de ritmo, cortes y narrativa visual">Ajuste de ritmo, cortes y narrativa visual</li>
+                        <li class="tr" data-en="Integration of audio and graphic elements" data-es="Integración de audio y elementos gráficos">Integración de audio y elementos gráficos</li>
+                        <li class="tr" data-en="Content adaptation for different platforms" data-es="Adaptación de contenido para distintas plataformas">Adaptación de contenido para distintas plataformas</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <span style="font-size: 3rem; display:block; margin-bottom:1rem; color: var(--accent-color);">⚙️</span>
+                    <h4 class="tr" data-en="Comprehensive Production" data-es="Producción Integral">Producción Integral</h4>
+                    <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-dim);">
+                        <li class="tr" data-en="Complete project development without external dependence" data-es="Desarrollo completo de proyectos sin dependencia externa">Desarrollo completo de proyectos sin dependencia externa</li>
+                        <li class="tr" data-en="Integration of design + dev in a single flow" data-es="Integración de diseño + desarrollo en un solo flujo">Integración de diseño + desarrollo en un solo flujo</li>
+                        <li class="tr" data-en="Asset creation + final implementation" data-es="Creación de assets + implementación final">Creación de assets + implementación final</li>
+                        <li class="tr" data-en="Rapid adaptation to different tools and software" data-es="Adaptación rápida a distintas herramientas y software">Adaptación rápida a distintas herramientas y software</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" style="background: var(--bg-main);">
+        <div class="split-container">
+            <div class="image-wrapper reveal">
+                <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=1000&auto=format&fit=crop');"></div>
+            </div>
+            <div class="split-text reveal delay-1 text-left">
+                <h2 class="section-title tr" data-watermark="FLOW" data-en="Working Process" data-es="Procesos de trabajo">Procesos de trabajo</h2>
+                <p class="tr" style="margin-top: 1rem; margin-bottom: 3rem; font-weight: 500;" data-en="A clear and structured process focused on reducing errors, optimizing times, and ensuring functional results from the first delivery." data-es="Un proceso claro y estructurado enfocado en reducir errores, optimizar tiempos y asegurar resultados funcionales desde la primera entrega.">Un proceso claro y estructurado enfocado en reducir errores, optimizar tiempos y asegurar resultados funcionales desde la primera entrega.</p>
+                
+                <div style="margin-top:3rem">
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color:var(--accent-color); font-weight: 800; font-size: 1.2rem; margin-bottom: 5px;">01. Briefing & Análisis</h4>
+                        <p class="tr" data-en="Collection of requirements, objectives and project context. We define what needs to be built, for whom and for what purpose, avoiding rework from the start." data-es="Recolección de requerimientos, objetivos y contexto del proyecto. Se define qué se necesita construir, para quién y con qué propósito, evitando retrabajos desde el inicio.">Recolección de requerimientos, objetivos y contexto del proyecto. Se define qué se necesita construir, para quién y con qué propósito, evitando retrabajos desde el inicio.</p>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color:var(--accent-color); font-weight: 800; font-size: 1.2rem; margin-bottom: 5px;">02. Estructuración</h4>
+                        <p class="tr" data-en="Organization of information, visual hierarchy and structural base. In this phase, layouts, wireframes or schematics are defined before entering production." data-es="Organización de la información, jerarquía visual y base estructural del diseño. En esta fase se definen layouts, wireframes o esquemas antes de entrar en producción.">Organización de la información, jerarquía visual y base estructural del diseño. En esta fase se definen layouts, wireframes o esquemas antes de entrar en producción.</p>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color:var(--accent-color); font-weight: 800; font-size: 1.2rem; margin-bottom: 5px;">03. Desarrollo & Iteración</h4>
+                        <p class="tr" data-en="Construction of the project with progressive revisions. Visual and functional decisions are validated in stages, ensuring the result evolves correctly." data-es="Construcción del proyecto con revisiones progresivas. Se validan decisiones visuales y funcionales en etapas, asegurando que el resultado evolucione correctamente.">Construcción del proyecto con revisiones progresivas. Se validan decisiones visuales y funcionales en etapas, asegurando que el resultado evolucione correctamente.</p>
+                    </div>
+                    <div>
+                        <h4 style="color:var(--accent-color); font-weight: 800; font-size: 1.2rem; margin-bottom: 5px;">04. Entrega Final & Optimización</h4>
+                        <p class="tr" data-en="Final adjustments, visual optimization and preparation of the product for real use (web, presentation, content). A result ready for implementation is delivered." data-es="Ajustes finales, optimización visual y preparación del producto para su uso real (web, presentación, contenido, etc.). Se entrega un resultado listo para implementación.">Ajustes finales, optimización visual y preparación del producto para su uso real (web, presentación, contenido, etc.). Se entrega un resultado listo para implementación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="bg-dots">
+        <div class="section-header text-center reveal">
+            <h2 class="section-title tr" data-watermark="TECH" data-en="Skills & Tech Stack" data-es="Habilidades y Herramientas">Habilidades y Herramientas</h2>
+            <p class="tr" style="max-width: 800px; margin: 20px auto; font-size: 1.1rem;" data-en="Technical and visual focus applied to the development of digital solutions. My work combines design, structure and execution, allowing me to build complete products without depending on multiple profiles. Each skill is oriented to solve real problems, optimize processes and ensure consistent results in professional environments." data-es="Enfoque técnico y visual aplicado al desarrollo de soluciones digitales. Mi trabajo combina diseño, estructura y ejecución, permitiendo construir productos completos sin depender de múltiples perfiles. Cada habilidad está orientada a resolver problemas reales, optimizar procesos y asegurar resultados consistentes en entornos profesionales.">Enfoque técnico y visual aplicado al desarrollo de soluciones digitales. Mi trabajo combina diseño, estructura y ejecución, permitiendo construir productos completos sin depender de múltiples perfiles. Cada habilidad está orientada a resolver problemas reales, optimizar procesos y asegurar resultados consistentes en entornos profesionales.</p>
+        </div>
+        <div class="card-grid">
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="font-size: 1.6rem; margin-bottom: 2rem;" data-en="🧠 Core Capabilities" data-es="🧠 Capacidades Core">🧠 Capacidades Core</h4>
+                    <div class="skill-bar"><div class="skill-info"><span>Diseño Visual & Composición</span><span>95%</span></div><div class="bar-bg"><div class="bar-fill" data-width="95%"></div></div></div>
+                    <div class="skill-bar"><div class="skill-info"><span>Frontend Dev (HTML, CSS, JS)</span><span>88%</span></div><div class="bar-bg"><div class="bar-fill" data-width="88%"></div></div></div>
+                    <div class="skill-bar"><div class="skill-info"><span>Diagramación & Info</span><span>90%</span></div><div class="bar-bg"><div class="bar-fill" data-width="90%"></div></div></div>
+                    <div class="skill-bar"><div class="skill-info"><span>UI Design & Layout</span><span>87%</span></div><div class="bar-bg"><div class="bar-fill" data-width="87%"></div></div></div>
+                    <div class="skill-bar"><div class="skill-info"><span>Edición Multimedia</span><span>85%</span></div><div class="bar-bg"><div class="bar-fill" data-width="85%"></div></div></div>
+                    <div class="skill-bar"><div class="skill-info"><span>Adaptabilidad a Flujos</span><span>93%</span></div><div class="bar-bg"><div class="bar-fill" data-width="93%"></div></div></div>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-1">
+                <div class="card-body">
+                    <h4 class="tr" style="font-size: 1.6rem; margin-bottom: 2rem;" data-en="Software Stack" data-es="Stack Tecnológico">Stack Tecnológico</h4>
+                    <div>
+                        <span class="tech-pill">Adobe Photoshop</span>
+                        <span class="tech-pill">Adobe Illustrator</span>
+                        <span class="tech-pill">Adobe InDesign</span>
+                        <span class="tech-pill">Lightroom</span>
+                        <span class="tech-pill">Figma</span>
+                        <span class="tech-pill">Miro</span>
+                        <span class="tech-pill">Blender 3D</span>
+                        <span class="tech-pill">Substance Painter</span>
+                        <span class="tech-pill">HTML5</span>
+                        <span class="tech-pill">CSS3</span>
+                        <span class="tech-pill">JavaScript</span>
+                        <span class="tech-pill">AutoCAD (Básico)</span>
+                        <span class="tech-pill">CorelDRAW</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline" style="background: var(--bg-main);">
+        <div class="section-header text-left reveal">
+            <h2 class="section-title tr" data-watermark="PATH" data-en="Evolution" data-es="Línea de Tiempo / Evolución">Línea de Tiempo / Evolución</h2>
+        </div>
+        <div class="split-container">
+            <div class="split-text reveal">
+                <div class="timeline-item">
+                    <span class="cv-date">2024 - Presente</span>
+                    <h4 class="cv-title tr" data-en="Visual Systems & Frontend Dev Specialist" data-es="Especialista en Sistemas Visuales & Desarrollo Frontend">Especialista en Sistemas Visuales & Desarrollo Frontend</h4>
+                    <p class="cv-desc tr" data-en="I design and develop complete visual solutions oriented to digital products. I integrate design, structural logic and technical execution in a single production line, optimizing times and eliminating external dependencies. I've worked on creating web interfaces, high-fidelity visual assets and complex graphic structures." data-es="Diseño y desarrollo soluciones visuales completas orientadas a producto digital. Integro diseño, lógica estructural y ejecución técnica en una sola línea de producción, optimizando tiempos y eliminando dependencias externas. He trabajado en la creación de interfaces web, activos visuales de alta fidelidad y estructuras gráficas complejas para proyectos personales y colaborativos.">Diseño y desarrollo soluciones visuales completas orientadas a producto digital. Integro diseño, lógica estructural y ejecución técnica en una sola línea de producción, optimizando tiempos y eliminando dependencias externas. He trabajado en la creación de interfaces web, activos visuales de alta fidelidad y estructuras gráficas complejas para proyectos personales y colaborativos.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="cv-date">2023 - 2024</span>
+                    <h4 class="cv-title tr" data-en="Independent Visual Designer (Freelance)" data-es="Diseñador Visual Independiente (Freelance)">Diseñador Visual Independiente (Freelance)</h4>
+                    <p class="cv-desc tr" data-en="Execution of projects focused on advanced digital art, visual composition and technical diagramming. Development of visual pieces with complex lighting, professional color management and visual hierarchy applied to educational and conceptual content." data-es="Ejecución de proyectos enfocados en arte digital avanzado, composición visual y diagramación técnica. Desarrollo de piezas visuales con iluminación compleja, manejo de color profesional y jerarquía visual aplicada a contenido educativo y conceptual.">Ejecución de proyectos enfocados en arte digital avanzado, composición visual y diagramación técnica. Desarrollo de piezas visuales con iluminación compleja, manejo de color profesional y jerarquía visual aplicada a contenido educativo y conceptual.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="cv-date">2022 - 2023</span>
+                    <h4 class="cv-title tr" data-en="Specialization in Layout & Visual Comm" data-es="Especialización en Layout y Comunicación Visual">Especialización en Layout y Comunicación Visual</h4>
+                    <p class="cv-desc tr" data-en="Self-taught deepening in visual structures, grids, wireframing and organization of complex information. Practical application in projects of concept maps, technical diagrams and structured visual presentations." data-es="Profundización autodidacta en estructuras visuales, grids, wireframing y organización de información compleja. Aplicación práctica en proyectos de mapas conceptuales, diagramas técnicos y presentaciones visuales estructuradas.">Profundización autodidacta en estructuras visuales, grids, wireframing y organización de información compleja. Aplicación práctica en proyectos de mapas conceptuales, diagramas técnicos y presentaciones visuales estructuradas.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="cv-date">2021 - 2022</span>
+                    <h4 class="cv-title tr" data-en="Fundamentals in Digital Art & Production" data-es="Fundamentos en Arte Digital y Producción Visual">Fundamentos en Arte Digital y Producción Visual</h4>
+                    <p class="cv-desc tr" data-en="Start in the development of skills in digital painting, image editing and composition. Exploration of tools like Photoshop and first approaches to lighting, texturing and visual narrative." data-es="Inicio en el desarrollo de habilidades en pintura digital, edición de imagen y composición. Exploración de herramientas como Photoshop y primeros acercamientos a iluminación, texturizado y narrativa visual.">Inicio en el desarrollo de habilidades en pintura digital, edición de imagen y composición. Exploración de herramientas como Photoshop y primeros acercamientos a iluminación, texturizado y narrativa visual.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="cv-date">2020 - 2021</span>
+                    <h4 class="cv-title tr" data-en="Intro to Visual & Creative Thinking" data-es="Introducción al Pensamiento Visual y Creativo">Introducción al Pensamiento Visual y Creativo</h4>
+                    <p class="cv-desc tr" data-en="Initial development of aesthetic criteria, visual observation and basic design principles. First contact with digital content creation and experimentation with visual styles." data-es="Desarrollo inicial de criterio estético, observación visual y principios básicos de diseño. Primer contacto con creación de contenido digital y experimentación con estilos visuales.">Desarrollo inicial de criterio estético, observación visual y principios básicos de diseño. Primer contacto con creación de contenido digital y experimentación con estilos visuales.</p>
+                </div>
+            </div>
+            <div class="image-wrapper reveal delay-1">
+                <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1000&auto=format&fit=crop');"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="bg-dots">
+        <div class="section-header text-center reveal">
+            <h2 class="section-title tr" data-watermark="TRUST" data-en="Testimonials" data-es="Testimonios">Testimonios</h2>
+        </div>
+        <div class="card-grid">
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <p style="font-style:italic; font-size: 0.95rem; color: var(--text-dark);" class="tr" data-en='"The technical level in lighting and texturing is impressive. Not only does he deliver something visually appealing, but it feels well-built from the base. The judgment is noticeable."' data-es='"El nivel técnico en iluminación y texturizado es impresionante. No solo entrega algo visualmente atractivo, sino que se siente bien construido desde la base. Se nota el criterio."'>"El nivel técnico en iluminación y texturizado es impresionante. No solo entrega algo visualmente atractivo, sino que se siente bien construido desde la base. Se nota el criterio."</p>
+                    <strong style="display:block; margin-top:20px; color:var(--accent-color); font-size: 0.9rem;" class="tr" data-en="— Anonymous commissioning client" data-es="— Cliente comisionario anónimo">— Cliente comisionario anónimo</strong>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-1">
+                <div class="card-body">
+                    <p style="font-style:italic; font-size: 0.95rem; color: var(--text-dark);" class="tr" data-en='"Working with Owen was different. We did not have to explain things twice: he understood the structure of the project and proposed improvements that ended up elevating the entire result."' data-es='"Trabajar con Owen fue diferente. No tuvimos que explicarle dos veces: entendió la estructura del proyecto y propuso mejoras que terminaron elevando todo el resultado."'>"Trabajar con Owen fue diferente. No tuvimos que explicarle dos veces: entendió la estructura del proyecto y propuso mejoras que terminaron elevando todo el resultado."</p>
+                    <strong style="display:block; margin-top:20px; color:var(--accent-color); font-size: 0.9rem;" class="tr" data-en="— Development team, Indigo" data-es="— Equipo de desarrollo, Indigo">— Equipo de desarrollo, Indigo</strong>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-2">
+                <div class="card-body">
+                    <p style="font-style:italic; font-size: 0.95rem; color: var(--text-dark);" class="tr" data-en='"We needed to convert complex information into something visually clear, and he solved it with flawless logic. Very good handling of hierarchy and organization."' data-es='"Necesitábamos convertir información compleja en algo visualmente claro, y lo resolvió con una lógica impecable. Muy buen manejo de jerarquía y organización."'>"Necesitábamos convertir información compleja en algo visualmente claro, y lo resolvió con una lógica impecable. Muy buen manejo de jerarquía y organización."</p>
+                    <strong style="display:block; margin-top:20px; color:var(--accent-color); font-size: 0.9rem;" class="tr" data-en="— Academic coordinator (educational project)" data-es="— Coordinador académico (proyecto educativo)">— Coordinador académico (proyecto educativo)</strong>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <p style="font-style:italic; font-size: 0.95rem; color: var(--text-dark);" class="tr" data-en='"What stands out the most is that he does not depend on other profiles. He designs, structures, and executes. That reduces times and prevents errors in production."' data-es='"Lo que más destaca es que no depende de otros perfiles. Diseña, estructura y ejecuta. Eso reduce tiempos y evita errores en producción."'>"Lo que más destaca es que no depende de otros perfiles. Diseña, estructura y ejecuta. Eso reduce tiempos y evita errores en producción."</p>
+                    <strong style="display:block; margin-top:20px; color:var(--accent-color); font-size: 0.9rem;" class="tr" data-en="— Freelance collaborator" data-es="— Colaborador freelance">— Colaborador freelance</strong>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-1">
+                <div class="card-body">
+                    <p style="font-style:italic; font-size: 0.95rem; color: var(--text-dark);" class="tr" data-en='"The renders carry weight. They do not look like tests, they look like final products ready to present. That is hard to achieve at this level."' data-es='"Los renders tienen peso. No se ven como pruebas, se ven como producto final listo para presentar. Eso es difícil de lograr a este nivel."'>"Los renders tienen peso. No se ven como pruebas, se ven como producto final listo para presentar. Eso es difícil de lograr a este nivel."</p>
+                    <strong style="display:block; margin-top:20px; color:var(--accent-color); font-size: 0.9rem;" class="tr" data-en="— Independent client" data-es="— Cliente independiente">— Cliente independiente</strong>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-2">
+                <div class="card-body">
+                    <p style="font-style:italic; font-size: 0.95rem; color: var(--text-dark);" class="tr" data-en='"He has a very clear way of translating abstract ideas into something concrete. He not only designs, he thinks like someone who builds systems."' data-es='"Tiene una forma muy clara de traducir ideas abstractas a algo concreto. No solo diseña, piensa como alguien que construye sistemas."'>"Tiene una forma muy clara de traducir ideas abstractas a algo concreto. No solo diseña, piensa como alguien que construye sistemas."</p>
+                    <strong style="display:block; margin-top:20px; color:var(--accent-color); font-size: 0.9rem;" class="tr" data-en="— Project Lead (remote collaboration)" data-es="— Project Lead (colaboración remota)">— Project Lead (colaboración remota)</strong>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <p style="font-style:italic; font-size: 0.95rem; color: var(--text-dark);" class="tr" data-en='"The page he developed not only looks good, it also works well. It is fast, clear and feels professional in every detail."' data-es='"La página que desarrolló no solo se ve bien, también funciona bien. Es rápida, clara y se siente profesional en cada detalle."'>"La página que desarrolló no solo se ve bien, también funciona bien. Es rápida, clara y se siente profesional en cada detalle."</p>
+                    <strong style="display:block; margin-top:20px; color:var(--accent-color); font-size: 0.9rem;" class="tr" data-en="— UI Team, Indigo" data-es="— Equipo UI, Indigo">— Equipo UI, Indigo</strong>
+                </div>
+            </div>
+            <div class="custom-card reveal delay-1">
+                <div class="card-body">
+                    <p style="font-style:italic; font-size: 0.95rem; color: var(--text-dark);" class="tr" data-en='"Meets deadlines, maintains constant communication and delivers with a high level of finish. He is reliable, which is not a minor thing."' data-es='"Cumple tiempos, mantiene comunicación constante y entrega con un nivel de acabado alto. Es confiable, que no es algo menor."'>"Cumple tiempos, mantiene comunicación constante y entrega con un nivel de acabado alto. Es confiable, que no es algo menor."</p>
+                    <strong style="display:block; margin-top:20px; color:var(--accent-color); font-size: 0.9rem;" class="tr" data-en="— Independent client" data-es="— Cliente independiente">— Cliente independiente</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" style="background: var(--bg-main);">
+        <div class="section-header text-left reveal">
+            <h2 class="section-title tr" data-watermark="INFO" data-en="FAQ" data-es="Preguntas Frecuentes (FAQ)">Preguntas Frecuentes (FAQ)</h2>
+        </div>
+        
+        <h3 style="color:var(--primary-dark); margin: 4rem 0 2rem;" class="reveal tr" data-en="General Questions" data-es="Preguntas Generales">Preguntas Generales</h3>
+        <div class="card-grid">
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="What kind of projects can you develop?" data-es="¿Qué tipo de proyectos puedes desarrollar?">¿Qué tipo de proyectos puedes desarrollar?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="I work on projects where visual design and technical structure are key: web interfaces, commercial visual pieces, structured educational content and high-fidelity digital assets." data-es="Trabajo en proyectos donde el diseño visual y la estructura técnica son clave: interfaces web, piezas visuales comerciales, contenido educativo estructurado y activos digitales de alta fidelidad.">Trabajo en proyectos donde el diseño visual y la estructura técnica son clave: interfaces web, piezas visuales comerciales, contenido educativo estructurado y activos digitales de alta fidelidad.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="Do you work alone or in a team?" data-es="¿Trabajas solo o en equipo?">¿Trabajas solo o en equipo?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="Both. I can develop complete projects independently or integrate into teams, adapting to already established workflows." data-es="Ambas. Puedo desarrollar proyectos completos de forma independiente o integrarme a equipos, adaptándome a flujos de trabajo ya establecidos.">Ambas. Puedo desarrollar proyectos completos de forma independiente o integrarme a equipos, adaptándome a flujos de trabajo ya establecidos.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="What sets you apart from other designers?" data-es="¿Qué te diferencia de otros diseñadores?">¿Qué te diferencia de otros diseñadores?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="I do not separate design and execution. I develop the structure, create the assets and build the implementation, which reduces errors and improves the consistency of the final result." data-es="No separo diseño y ejecución. Desarrollo la estructura, creo los activos y construyo la implementación, lo que reduce errores y mejora la coherencia del resultado final.">No separo diseño y ejecución. Desarrollo la estructura, creo los activos y construyo la implementación, lo que reduce errores y mejora la coherencia del resultado final.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="Can you develop a complete web page?" data-es="¿Puedes desarrollar una página web completa?">¿Puedes desarrollar una página web completa?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="Yes. From the visual structure (layout, hierarchy, basic UX) to the frontend implementation, ensuring visual and functional consistency." data-es="Sí. Desde la estructura visual (layout, jerarquía, UX básica) hasta la implementación frontend, asegurando consistencia visual y funcional.">Sí. Desde la estructura visual (layout, jerarquía, UX básica) hasta la implementación frontend, asegurando consistencia visual y funcional.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="How adaptable are you to new software?" data-es="¿Qué tan adaptable eres a nuevas herramientas o software?">¿Qué tan adaptable eres a nuevas herramientas o software?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="High adaptability. I focus on principles, not just tools, allowing me to quickly integrate into new work environments." data-es="Alta adaptabilidad. Me enfoco en principios, no solo herramientas, lo que me permite integrarme rápidamente a nuevos entornos de trabajo.">Alta adaptabilidad. Me enfoco en principios, no solo herramientas, lo que me permite integrarme rápidamente a nuevos entornos de trabajo.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="How do you manage delivery times?" data-es="¿Cómo manejas los tiempos de entrega?">¿Cómo manejas los tiempos de entrega?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="I work with clear phases: structuring, validation and execution. This allows maintaining control of progress and meeting deadlines without compromising quality." data-es="Trabajo con fases claras: estructuración, validación y ejecución. Esto permite mantener control del progreso y cumplir tiempos sin comprometer calidad.">Trabajo con fases claras: estructuración, validación y ejecución. Esto permite mantener control del progreso y cumplir tiempos sin comprometer calidad.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="Do you accept corrections during the project?" data-es="¿Aceptas correcciones o cambios durante el proyecto?">¿Aceptas correcciones o cambios durante el proyecto?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="Yes. I include review cycles to adjust details before final delivery, ensuring the result meets the objective." data-es="Sí. Incluyo ciclos de revisión para ajustar detalles antes de la entrega final, asegurando que el resultado cumpla el objetivo.">Sí. Incluyo ciclos de revisión para ajustar detalles antes de la entrega final, asegurando que el resultado cumpla el objetivo.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="Can you work with remote teams?" data-es="¿Puedes trabajar con equipos remotos?">¿Puedes trabajar con equipos remotos?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="Yes. I have experience collaborating in digital environments, maintaining clear communication and constant tracking." data-es="Sí. Tengo experiencia colaborando en entornos digitales, manteniendo comunicación clara y seguimiento constante.">Sí. Tengo experiencia colaborando en entornos digitales, manteniendo comunicación clara y seguimiento constante.</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="color:var(--primary-dark); margin: 4rem 0 2rem;" class="reveal tr" data-en="Project Specific Questions" data-es="Preguntas Específicas (Proyectos)">Preguntas Específicas (Proyectos)</h3>
+        <div class="card-grid">
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="In the web project, how did you ensure performance?" data-es="En el proyecto de la página web, ¿cómo aseguraste el rendimiento?">En el proyecto de la página web, ¿cómo aseguraste el rendimiento?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="I optimized structure, element hierarchy and visual load, avoiding excess unnecessary resources to maintain fluidity and clarity." data-es="Optimicé estructura, jerarquía de elementos y carga visual, evitando exceso de recursos innecesarios para mantener fluidez y claridad.">Optimicé estructura, jerarquía de elementos y carga visual, evitando exceso de recursos innecesarios para mantener fluidez y claridad.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="How did you tackle complex info diagramming?" data-es="¿Cómo abordaste la diagramación de información compleja?">¿Cómo abordaste la diagramación de información compleja?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="First I structured the information in hierarchical levels and then designed the visual distribution so it was easy to interpret without saturation." data-es="Primero estructuré la información en niveles jerárquicos y luego diseñé la distribución visual para que fuera fácil de interpretar sin saturación.">Primero estructuré la información en niveles jerárquicos y luego diseñé la distribución visual para que fuera fácil de interpretar sin saturación.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="In renders, how do you achieve realism?" data-es="En los renders, ¿cómo logras ese nivel de realismo?">En los renders, ¿cómo logras ese nivel de realismo?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="I work lighting, materials and contrast from a technical base, not just aesthetic, so the result has visual coherence." data-es="Trabajo iluminación, materiales y contraste desde una base técnica, no solo estética, para que el resultado tenga coherencia visual.">Trabajo iluminación, materiales y contraste desde una base técnica, no solo estética, para que el resultado tenga coherencia visual.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="How was your process in educational projects?" data-es="¿Cómo fue tu proceso en proyectos educativos?">¿Cómo fue tu proceso en proyectos educativos?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="I analyzed the content, identified the essential and transformed it into clear visual structures, prioritizing understanding over decoration." data-es="Analicé el contenido, identifiqué lo esencial y lo transformé en estructuras visuales claras, priorizando comprensión sobre decoración.">Analicé el contenido, identifiqué lo esencial y lo transformé en estructuras visuales claras, priorizando comprensión sobre decoración.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="What did you do differently in Indigo's project?" data-es="¿Qué hiciste diferente en el proyecto de Indigo?">¿Qué hiciste diferente en el proyecto de Indigo?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="I focused on the interface being not only aesthetic, but functional and clear, improving navigation and reducing visual friction." data-es="Me enfoqué en que la interfaz no solo fuera estética, sino funcional y clara, mejorando la navegación y reduciendo fricción visual.">Me enfoqué en que la interfaz no solo fuera estética, sino funcional y clara, mejorando la navegación y reduciendo fricción visual.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="How do you handle clients without total clarity?" data-es="¿Cómo manejas proyectos donde el cliente no tiene claridad total?">¿Cómo manejas proyectos donde el cliente no tiene claridad total?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="I guide the process with key questions and structured proposals to convert general ideas into concrete solutions." data-es="Guío el proceso con preguntas clave y propuestas estructuradas para convertir ideas generales en soluciones concretas.">Guío el proceso con preguntas clave y propuestas estructuradas para convertir ideas generales en soluciones concretas.</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="color:var(--primary-dark); margin: 4rem 0 2rem;" class="reveal tr" data-en="Hiring Oriented Questions" data-es="Preguntas Orientadas a Contratación">Preguntas Orientadas a Contratación</h3>
+        <div class="card-grid">
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="Why should we hire you?" data-es="¿Por qué deberíamos contratarte?">¿Por qué deberíamos contratarte?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="Because I bring a combination of design, structure and technical execution that reduces the need for multiple profiles and improves project efficiency." data-es="Porque aporto una combinación de diseño, estructura y ejecución técnica que reduce la necesidad de múltiples perfiles y mejora la eficiencia del proyecto.">Porque aporto una combinación de diseño, estructura y ejecución técnica que reduce la necesidad de múltiples perfiles y mejora la eficiencia del proyecto.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="What can you bring to a team?" data-es="¿Qué puedes aportar a un equipo de trabajo?">¿Qué puedes aportar a un equipo de trabajo?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="Speed, autonomy and technical judgment. I adapt quickly and contribute from the first moment." data-es="Velocidad, autonomía y criterio técnico. Me adapto rápido y contribuyo desde el primer momento.">Velocidad, autonomía y criterio técnico. Me adapto rápido y contribuyo desde el primer momento.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="Are you prepared to work under pressure?" data-es="¿Estás preparado para trabajar bajo presión?">¿Estás preparado para trabajar bajo presión?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="Yes. I work with clear organization and priorities, allowing me to maintain quality even in tight schedules." data-es="Sí. Trabajo con organización y prioridades claras, lo que me permite mantener calidad incluso en tiempos ajustados.">Sí. Trabajo con organización y prioridades claras, lo que me permite mantener calidad incluso en tiempos ajustados.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="What is your focus when starting a project?" data-es="¿Cuál es tu enfoque al iniciar un proyecto?">¿Cuál es tu enfoque al iniciar un proyecto?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="Understand the goal, define structure and then execute. I avoid improvisation to ensure solid results." data-es="Entender el objetivo, definir estructura y luego ejecutar. Evito improvisación para asegurar resultados sólidos.">Entender el objetivo, definir estructura y luego ejecutar. Evito improvisación para asegurar resultados sólidos.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="Looking for freelance or full-time?" data-es="¿Buscas trabajos freelance o una posición fija?">¿Buscas trabajos freelance o una posición fija?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="I am open to both, depending on the type of project and level of commitment required." data-es="Estoy abierto a ambos, dependiendo del tipo de proyecto y nivel de compromiso requerido.">Estoy abierto a ambos, dependiendo del tipo de proyecto y nivel de compromiso requerido.</p>
+                </div>
+            </div>
+            <div class="custom-card reveal">
+                <div class="card-body">
+                    <h4 class="tr" style="color:var(--primary-dark); font-size:1.1rem; margin-top:0;" data-en="What is your current professional goal?" data-es="¿Cuál es tu objetivo profesional actualmente?">¿Cuál es tu objetivo profesional actualmente?</h4>
+                    <p class="tr" style="font-size:0.9rem" data-en="To integrate into projects where I can apply and expand my design and dev capabilities, adding real value from the start." data-es="Integrarme en proyectos donde pueda aplicar y expandir mis capacidades en diseño y desarrollo, aportando valor real desde el inicio.">Integrarme en proyectos donde pueda aplicar y expandir mis capacidades en diseño y desarrollo, aportando valor real desde el inicio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: linear-gradient(rgba(6, 17, 33, 0.85), rgba(6, 17, 33, 0.95)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2000&auto=format&fit=crop') center/cover fixed; color: white; text-align: center; position: relative; overflow: hidden; padding: 12rem 10%;">
+        <div class="section-header text-center reveal">
+            <h2 class="section-title tr" style="color: white;" data-watermark="TALK" data-en="Let's build" data-es="Contacto">Contacto</h2>
+        </div>
+        <form style="margin-top: 3rem; max-width: 650px; margin: 0 auto; display: grid; gap: 1.5rem; position: relative; z-index: 2;" class="reveal delay-1">
+            <input type="text" placeholder="Name / Nombre" style="padding: 22px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: white; font-family: 'Poppins'; transition: 0.3s;">
+            <input type="email" placeholder="Email / Correo" style="padding: 22px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: white; font-family: 'Poppins'; transition: 0.3s;">
+            <textarea rows="6" placeholder="Message / Detalles del proyecto" style="padding: 22px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: white; font-family: 'Poppins'; transition: 0.3s;"></textarea>
+            <button class="btn-submit tr" type="button" style="background: var(--accent-color); color: white; border: none; padding: 22px; font-weight: 800; font-size: 1rem; border-radius: 8px; text-transform: uppercase; cursor: pointer; transition: var(--transition-bounce); letter-spacing: 2px;" data-en="SEND MESSAGE" data-es="ENVIAR MENSAJE">ENVIAR MENSAJE</button>
+        </form>
+    </section>
+
+    <footer style="background: #030812; padding: 4rem; text-align: center; color: #64748b;">
+        <p style="font-size: 0.85rem; letter-spacing: 2px;">© 2026 | Owen Ramirez Rodriguez | Estudiante de UdeA | MASTER VISUAL ENGINEERING PORTFOLIO</p>
+    </footer>
+
+    <script>
+        let currentLang = 'es';
+        function toggleLanguage() {
+            const elements = document.querySelectorAll('.tr');
+            const btn = document.querySelector('.lang-btn');
+            
+            btn.style.transform = 'scale(1.15)';
+            setTimeout(() => btn.style.transform = 'scale(1)', 200);
+
+            if (currentLang === 'es') {
+                elements.forEach(el => el.textContent = el.getAttribute('data-en'));
+                currentLang = 'en';
+            } else {
+                elements.forEach(el => el.textContent = el.getAttribute('data-es'));
+                currentLang = 'es';
+            }
+        }
+
+        // Observer suave, usando querySelectorAll para arreglar las barras de skills
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Seleccionar todas las barras dentro del elemento que se acaba de revelar
+                    let bars = entry.target.querySelectorAll('.bar-fill');
+                    bars.forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+                }
+            });
+        }, { threshold: 0.10 }); // Umbral bajo para que anime rápido al hacer scroll
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
